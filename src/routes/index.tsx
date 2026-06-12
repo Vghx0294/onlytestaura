@@ -387,7 +387,7 @@ function MobileTabBar({ cartCount, onCartOpen }: { cartCount: number; onCartOpen
   return (
     <nav className="fixed inset-x-3 bottom-3 z-40 md:hidden">
       <div className="grid grid-cols-4 items-center rounded-2xl border border-border bg-background/95 px-2 py-2 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl">
-        {items.map(({ icon: Icon, label, href }) => (
+        ={items.map(({ icon: Icon, label, href }) => (
           <a key={label} href={href} className="btn-press flex flex-col items-center gap-1 rounded-xl py-2 text-[10px] font-medium text-muted-foreground active:bg-secondary">
             <Icon className="h-5 w-5" strokeWidth={1.5} />
             {label}
@@ -437,8 +437,8 @@ function CartDrawer({
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 animate-fade-in bg-foreground/30 backdrop-blur-sm" onClick={onClose} />
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md animate-drawer-in flex-col bg-background shadow-2xl">
+      <div className="absolute inset-0 bg-foreground/30 backdrop-blur-sm" onClick={onClose} />
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-background shadow-2xl+">
         <div className="flex items-center justify-between border-b border-border px-6 py-5">
           <div>
             <div className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Sua sacola</div>
@@ -529,14 +529,22 @@ function OrderModal({ items, subtotal, onClose }: { items: CartItem[]; subtotal:
     return lines.join("\n");
   }, [items, subtotal]);
 
+  // Função para abrir a rota real externa do WhatsApp
+  const sendWhatsApp = () => {
+    // Insira seu número de telefone com o código do país no lugar do XXXXXXXXXXX (ex: 5561999999999)
+    const phone = "55XXXXXXXXXXX"; 
+    const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
+  };
+
   return (
     <div className="fixed inset-0 z-[60] grid place-items-center px-4">
-      <div className="absolute inset-0 animate-fade-in bg-foreground/40 backdrop-blur-md" onClick={onClose} />
-      <div className="relative w-full max-w-md animate-fade-in overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
+      <div className="absolute inset-0 bg-foreground/40 backdrop-blur-md" onClick={onClose} />
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-border bg-background shadow-2xl">
         <div className="flex items-center justify-between border-b border-border px-6 py-4">
           <div className="flex items-center gap-2 text-sm font-semibold">
             <span className="inline-block h-2 w-2 rounded-full bg-electric animate-pulse-dot" />
-            Enviando ao vendedor
+            Confirmar Envio
           </div>
           <button onClick={onClose} className="btn-press grid h-9 w-9 place-items-center rounded-full hover:bg-secondary">
             <X className="h-4 w-4" />
@@ -548,13 +556,13 @@ function OrderModal({ items, subtotal, onClose }: { items: CartItem[]; subtotal:
           </div>
           <div className="mt-5 flex items-center gap-2 text-xs text-muted-foreground">
             <Check className="h-4 w-4 text-electric" strokeWidth={2.5} />
-            Pedido encaminhado. Um consultor AURA responderá em instantes.
+            Seu pedido será enviado formatado diretamente para o WhatsApp.
           </div>
           <button
-            onClick={onClose}
+            onClick={sendWhatsApp}
             className="btn-press mt-6 inline-flex w-full items-center justify-center rounded-full bg-foreground py-3.5 text-sm font-semibold text-background hover:bg-electric hover:text-electric-foreground transition-colors"
           >
-            Concluir
+            Abrir WhatsApp e Enviar
           </button>
         </div>
       </div>
